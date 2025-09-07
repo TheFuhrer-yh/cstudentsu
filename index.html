@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国学生联盟</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="shortcut ico" href="fluent.ico">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .active-nav::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans fade-in">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+                <h1 class="text-xl font-bold text-gray-800">中国学生联盟</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link active-nav text-gray-700 hover:text-blue-600 transition">首页</a>
+                <a href="forum.html" class="nav-link text-gray-700 hover:text-blue-600 transition">发言区</a>
+                <a href="academic.html" class="nav-link text-gray-700 hover:text-blue-600 transition">学术交流</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <div id="userDisplay">
+                    <span id="userNickname" class="text-blue-600 font-medium"></span>
+                </div>
+                <button id="loginBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-user mr-2"></i>登录
+                </button>
+                <button class="md:hidden text-gray-700" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white py-2 px-4 shadow-lg">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-blue-600">首页</a>
+            <a href="forum.html" class="block py-2 text-gray-700 hover:text-blue-600">发言区</a>
+            <a href="#academic.html" class="block py-2 text-gray-700 hover:text-blue-600">学术交流</a>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 英雄区域 -->
+        <section id="home" class="mb-16">
+            <div class="bg-gradient-to-r from-blue-700 to-blue-500 rounded-xl p-8 md:p-12 text-white shadow-xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">维护学生权益</h2>
+                <p class="text-lg mb-6">我们致力于保障中国学生正当权益，为您提供全方位的支持与服务</p>
+            </div>
+        </section>
+
+        <!-- 功能卡片区 -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                <div class="text-blue-500 text-3xl mb-4">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">权益保障</h3>
+                <p class="text-gray-600">监督学校遵守《教育法》，维护学生合法权益</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                <div class="text-blue-500 text-3xl mb-4">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">匿名反馈</h3>
+                <p class="text-gray-600">为不便发声的同学提供安全的信息传递渠道</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                <div class="text-blue-500 text-3xl mb-4">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">学术支持</h3>
+                <p class="text-gray-600">提供各学科学习资源和交流平台</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-graduation-cap mr-2"></i> 中国学生联盟
+                    </h3>
+                    <p class="text-gray-400 mb-4">学生权益的坚实后盾</p>
+                    <p class="text-gray-400">
+                        <i class="fas fa-envelope mr-2"></i> 投稿邮箱：zym120317@qq.com
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">首页</a></li>
+                        <li><a href="forum.html" class="text-gray-400 hover:text-white transition">发言区</a></li>
+                        <li><a href="academic.html" class="text-gray-400 hover:text-white transition">学术交流</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">
+                <p>© 2025 中国学生联盟 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 w-full max-w-md animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">用户登录</h3>
+                <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">昵称</label>
+                    <input id="nicknameInput" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required minlength="2" maxlength="12">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
+                    登录 <i class="fas fa-sign-in-alt ml-2"></i>
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm text-gray-600">
+                无需注册，输入昵称即可加入我们
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 用户数据存储
+        const USER_STORAGE_KEY = 'csa_current_user';
+        
+        // 初始化用户状态
+        function initUserState() {
+            const user = localStorage.getItem(USER_STORAGE_KEY);
+            if (user) {
+                updateUserDisplay(JSON.parse(user).nickname);
+            }
+        }
+        
+        // 更新用户显示状态
+        function updateUserDisplay(nickname) {
+            const loginBtn = document.getElementById('loginBtn');
+            const userDisplay = document.getElementById('userDisplay');
+            const userNickname = document.getElementById('userNickname');
+            
+            if (nickname) {
+                loginBtn.classList.add('hidden');
+                userNickname.textContent = nickname;
+            } else {
+                loginBtn.classList.remove('hidden');
+            }
+        }
+        
+        // 处理登录表单提交
+        function handleLogin(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('nicknameInput').value.trim();
+            
+            if (nickname.length < 2 || nickname.length > 12) {
+                alert('昵称长度需为2-12个字符');
+                return;
+            }
+            
+            // 保存用户信息
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ nickname }));
+            
+            // 更新UI
+            updateUserDisplay(nickname);
+            
+            // 关闭模态框
+            document.getElementById('loginModal').classList.add('hidden');
+            
+            // 清空输入框
+            document.getElementById('nicknameInput').value = '';
+        }
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+
+        // 导航链接激活状态
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active-nav'));
+                this.classList.add('active-nav');
+            });
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 登录模态框控制
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const loginForm = document.getElementById('loginForm');
+        
+        loginBtn.addEventListener('click', function() {
+            loginModal.classList.remove('hidden');
+        });
+        
+        closeLoginModal.addEventListener('click', function() {
+            loginModal.classList.add('hidden');
+        });
+
+        // 点击模态框外部关闭
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+        
+        // 表单提交
+        loginForm.addEventListener('submit', handleLogin);
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initUserState();
+        });
+    </script>
+</body>
+</html>
